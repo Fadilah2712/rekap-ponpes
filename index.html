@@ -344,7 +344,7 @@ function renderPersonal(){
     const sm=per.map(a=>a.reduce((x,y)=>x+y.j,0));
     sm.forEach((v,i)=>tot[i]+=v);
     const t='style="vertical-align:top"';
-    return`<tr><td class="nm" ${t} data-id="${esc(s.id)}">${esc(s.nama)}</td><td class="r" ${t}>${rp(s.tarif)}</td>${per.map(a=>`<td class="r" ${t}>${a.map(x=>`<div style="white-space:nowrap;margin-bottom:5px">${rp(x.j)}<br><small style="opacity:.7">${x.tgl.slice(8,10)}/${x.tgl.slice(5,7)} · ${x.cara==="Transfer"?"Transfer":"Cash"}</small></div>`).join("")}</td>`).join("")}<td class="r" ${t}><b>${rp(sm.reduce((x,y)=>x+y,0))}</b></td></tr>`;
+    return`<tr><td class="nm" ${t} data-id="${esc(s.id)}">${esc(s.nama)}</td><td class="r" ${t}>${rp(s.tarif)}</td>${per.map(a=>`<td class="r" ${t}>${a.map(x=>`<div style="white-space:nowrap;margin-bottom:5px"><small style="opacity:.7">${x.tgl.slice(8,10)}/${x.tgl.slice(5,7)} · ${x.cara==="Transfer"?"Transfer":"Cash"}</small><br>${rp(x.j)}</div>`).join("")}</td>`).join("")}<td class="r" ${t}><b>${rp(sm.reduce((x,y)=>x+y,0))}</b></td></tr>`;
   }).join("");
   $("personalList").innerHTML=`<table class="sheet"><thead><tr><th>Nama</th><th>SPP/bulan</th>${NB.map(n=>`<th>${n.slice(0,3)}</th>`).join("")}<th>Total</th></tr></thead><tbody>${rows||'<tr><td colspan="15" class="pesan">Tidak ada santri dengan nama itu.</td></tr>'}</tbody>${l.length>1?`<tfoot><tr><td>TOTAL</td><td></td>${tot.map(v=>`<td class="r">${v?rp(v):""}</td>`).join("")}<td class="r"><b>${rp(tot.reduce((a,b)=>a+b,0))}</b></td></tr></tfoot>`:""}</table>`;
 }
