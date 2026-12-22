@@ -323,10 +323,14 @@ function renderPersonal(){
   $("prJml").textContent=l.length+" santri";
   const tot=Array(12).fill(0);
   const rows=l.map(s=>{
-    const per=Array(12).fill(0);
-    B.forEach(b=>{if(b.santriId===s.id&&String(b.tgl).slice(0,4)===pil){const m=+String(b.tgl).slice(5,7)-1;if(m>=0&&m<12)per[m]+=+b.jumlah||0}});
-    per.forEach((v,i)=>tot[i]+=v);
-    return`<tr><td class="nm" data-id="${esc(s.id)}">${esc(s.nama)}</td><td class="r">${rp(s.tarif)}</td>${per.map(v=>`<td class="r">${v?rp(v):""}</td>`).join("")}<td class="r"><b>${rp(per.reduce((a,b)=>a+b,0))}</b></td></tr>`;
+    const per=Array.from({length:12},()=>[]);
+    B.filter(b=>b.santriId===s.id&&String(b.tgl).slice(0,4)===pil)
+     .sort((a,b)=>String(a.tgl).localeCompare(String(b.tgl)))
+     .forEach(b=>{const m=+String(b.tgl).slice(5,7)-1,j=+b.jumlah||0;if(m>=0&&m<12&&j)per[m].push(j)});
+    const sm=per.map(a=>a.reduce((x,y)=>x+y,0));
+    sm.forEach((v,i)=>tot[i]+=v);
+    const t='style="vertical-align:top"';
+    return`<tr><td class="nm" ${t} data-id="${esc(s.id)}">${esc(s.nama)}</td><td class="r" ${t}>${rp(s.tarif)}</td>${per.map(a=>`<td class="r" ${t}>${a.map(rp).join("<br>")}</td>`).join("")}<td class="r" ${t}><b>${rp(sm.reduce((x,y)=>x+y,0))}</b></td></tr>`;
   }).join("");
   $("personalList").innerHTML=`<table class="sheet"><thead><tr><th>Nama</th><th>SPP/bulan</th>${NB.map(n=>`<th>${n.slice(0,3)}</th>`).join("")}<th>Total</th></tr></thead><tbody>${rows||'<tr><td colspan="15" class="pesan">Tidak ada santri dengan nama itu.</td></tr>'}</tbody>${l.length>1?`<tfoot><tr><td>TOTAL</td><td></td>${tot.map(v=>`<td class="r">${v?rp(v):""}</td>`).join("")}<td class="r"><b>${rp(tot.reduce((a,b)=>a+b,0))}</b></td></tr></tfoot>`:""}</table>`;
 }
