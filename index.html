@@ -142,7 +142,7 @@ header button .ic.ic-keluar{width:26px;height:26px}
 <script>
 (function(){
 /* ==== ISI SEKALI: URL penerapan Apps Script (berakhiran /exec) ==== */
-const API_URL="PASTE_URL_EXEC_DI_SINI";
+const API_URL="https://script.google.com/macros/s/AKfycbwmeg_dNe-FR_1gcDt7wNsmrH9ByJFHrl8gf3kbLTmNqyJ_1yBVYdYE48uwsfYRq5Y/exec";
 
 const $=id=>document.getElementById(id);
 function kecil(file,maks=1280){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,maks/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.72))};i.onerror=()=>no(new Error("File bukan gambar yang valid."));i.src=u})}
